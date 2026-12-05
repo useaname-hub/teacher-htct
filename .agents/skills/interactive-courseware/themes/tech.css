@@ -1,0 +1,72 @@
+/* =========================================================
+   主题：暗夜科技（tech）
+   气质：深邃、精密、微发光 · 适用：微观细胞/分子、物理、天文宇宙
+   微调方式：只修改 :root 中的变量
+   ========================================================= */
+:root {
+  --c-bg: #0D1524;
+  --c-surface: #162238;
+  --c-primary: #22D3EE;       /* 青色高亮 */
+  --c-primary-deep: #67E8F9;
+  --c-primary-soft: rgba(34, 211, 238, .14);
+  --c-accent: #F59E0B;        /* 琥珀金 */
+  --c-accent-soft: rgba(245, 158, 11, .16);
+  --c-text: #EDF4FF;
+  --c-text-soft: #9FB2CC;
+  --c-line: rgba(159, 178, 204, .22);
+  --c-correct: #34D399;
+  --c-wrong: #F87171;
+  --c-letterbox: #060A12;
+
+  --radius: 20px;
+  --radius-sm: 10px;
+  --shadow: 0 14px 40px rgba(0, 0, 0, .42), inset 0 0 0 1px rgba(255, 255, 255, .06);
+
+  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --fs-h1: 96px;
+  --fs-h2: 58px;
+  --fs-h3: 40px;
+  --fs-body: 33px;
+  --fs-small: 25px;
+
+  --pad-x: 140px;
+  --pad-y: 96px;
+}
+
+/* 深空星云微光背景 */
+.deck {
+  background:
+    radial-gradient(800px 600px at 90% 10%, rgba(34, 211, 238, .12), transparent 60%),
+    radial-gradient(700px 500px at 10% 95%, rgba(99, 102, 241, .14), transparent 60%),
+    var(--c-bg);
+}
+
+/* 按钮在浅亮主色下用深色文字以保证高对比 */
+.btn, .cw-btn:not(.ghost), .deck-editbar button:not(.is-ghost) { color: #091320; }
+.deck-nav button { background: #1D2D49; color: var(--c-text); }
+.deck-nav button:hover { color: #091320; }
+.deck-overview button { background: #162238; color: var(--c-text); }
+
+/* 页面标题：发光青色竖条 */
+.slide-title { display: flex; align-items: center; gap: 24px; }
+.slide-title::before {
+  content: ""; flex: none; width: 12px; height: 54px; border-radius: 6px;
+  background: var(--c-primary);
+  box-shadow: 0 0 16px rgba(34, 211, 238, .65);
+}
+
+/* 封面：同心轨道装饰 */
+.layout-cover::after {
+  content: ""; position: absolute; right: -80px; top: 50%; width: 760px; height: 760px;
+  transform: translateY(-50%); pointer-events: none; opacity: .75;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%2322D3EE' stroke-opacity='.22' stroke-width='1' stroke-dasharray='6 6'/%3E%3Ccircle cx='100' cy='100' r='56' fill='none' stroke='%2322D3EE' stroke-opacity='.38' stroke-width='1.5'/%3E%3Ccircle cx='100' cy='100' r='28' fill='%2322D3EE' fill-opacity='.15' stroke='%2322D3EE' stroke-width='1.5'/%3E%3Ccircle cx='156' cy='100' r='5' fill='%23F59E0B'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.layout-cover > * { position: relative; z-index: 1; max-width: 1080px; }
+.layout-cover .tag { margin-bottom: 36px; align-self: flex-start; }
+
+/* 卡片编号 */
+.card .no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 60px; height: 60px; border-radius: 50%; margin-bottom: 20px;
+  background: var(--c-primary); color: #091320; font-size: 30px; font-weight: 800;
+}

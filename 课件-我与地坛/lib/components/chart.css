@@ -1,0 +1,60 @@
+/* 组件：chart 动态图表 */
+.cw-chart {
+  display: flex; flex-direction: column; gap: 24px; height: 740px;
+  background: var(--c-surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 36px 48px;
+}
+.ch-title { font-size: var(--fs-h3); font-weight: 800; color: var(--c-text); text-align: center; flex: none; }
+.ch-main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 48px; }
+.ch-stage { flex: 1; height: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.ch-svg { width: 100%; height: 100%; max-height: 100%; overflow: visible; }
+
+.ch-grid { stroke: var(--c-line); stroke-width: 2; stroke-dasharray: 8 8; }
+.ch-axis-txt { font-size: 24px; fill: var(--c-text-soft); font-weight: 600; }
+.ch-lbl { font-size: 28px; fill: var(--c-text); font-weight: 700; }
+.ch-val { font-size: 28px; fill: var(--c-primary-deep); font-weight: 800; }
+.ch-center-txt { font-size: 42px; fill: var(--c-text); font-weight: 800; }
+
+.ch-bar-g, .ch-pt-g { cursor: pointer; }
+.ch-bar { transition: filter .2s, transform .2s; transform-origin: bottom center; }
+.ch-bar-g:hover .ch-bar, .ch-bar-g.is-active .ch-bar { filter: brightness(1.1); stroke: var(--c-text); stroke-width: 4; }
+
+/* 饼图动画与高亮 */
+.ch-main.ch-pie .ch-stage { flex: 0 0 540px; }
+.ch-slice {
+  cursor: pointer; stroke: var(--c-surface); stroke-width: 5;
+  transform-origin: 260px 260px; transform: scale(.2); opacity: 0;
+  transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .4s ease, filter .2s;
+}
+.ch-stage.is-go .ch-slice { transform: scale(1); opacity: 1; }
+.ch-stage.is-go .ch-slice:hover, .ch-stage.is-go .ch-slice.is-active {
+  transform: translate(var(--ox), var(--oy)) scale(1.04); filter: brightness(1.08);
+}
+
+.ch-side { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ch-side[hidden] { display: none; }
+.ch-legend-btn {
+  display: flex; align-items: center; gap: 18px; width: 100%;
+  padding: 18px 26px; border: none; border-radius: var(--radius-sm); cursor: pointer;
+  background: var(--c-bg); color: var(--c-text); font: inherit; font-size: 28px; text-align: left;
+  box-shadow: inset 0 0 0 3px transparent; transition: transform .15s, box-shadow .2s, background .2s;
+}
+.ch-legend-btn i { width: 28px; height: 28px; border-radius: 8px; flex: none; }
+.ch-legend-btn span { flex: 1; font-weight: 700; }
+.ch-legend-btn b { color: var(--c-primary-deep); font-variant-numeric: tabular-nums; }
+.ch-legend-btn:hover, .ch-legend-btn.is-active {
+  background: var(--c-primary-soft); box-shadow: inset 0 0 0 3px var(--c-primary); transform: translateX(6px);
+}
+
+/* 折线图动画 */
+.ch-line-path { stroke-dasharray: var(--len, 1600); stroke-dashoffset: var(--len, 1600); }
+.ch-stage.is-go .ch-line-path { transition: stroke-dashoffset 1s ease; stroke-dashoffset: 0; }
+.ch-pt-g .ch-pt, .ch-pt-g .ch-val { opacity: 0; transition: opacity .4s ease .65s, transform .2s; }
+.ch-stage.is-go .ch-pt-g .ch-pt, .ch-stage.is-go .ch-pt-g .ch-val { opacity: 1; }
+.ch-pt-g.is-active .ch-pt { fill: var(--c-accent); stroke: var(--c-accent); r: 18; }
+
+.ch-detail {
+  flex: none; min-height: 76px; display: flex; align-items: center; justify-content: center;
+  padding: 16px 32px; border-radius: var(--radius-sm);
+  background: var(--c-primary-soft); font-size: var(--fs-body); color: var(--c-text);
+}
+.ch-hint { color: var(--c-text-soft); font-size: var(--fs-small); }

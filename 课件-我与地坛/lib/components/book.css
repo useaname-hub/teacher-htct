@@ -1,0 +1,254 @@
+/* =========================================================
+   组件：book 课本翻页（真 3D 书盒 + 3D 桌面摇臂三段式镜头）
+   ========================================================= */
+.cw-book {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px;
+  height: 750px;
+}
+
+/* 透视视口：昏黄暗室远景 + 顶部暖光晕 */
+.bk-viewport {
+  position: relative; flex: 1; width: 100%; min-height: 0;
+  border-radius: var(--radius); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 1000px;
+  background:
+    radial-gradient(ellipse at 55% 15%, rgba(255, 196, 108, .35), transparent 55%),
+    radial-gradient(ellipse at 50% 60%, #3A2210, #140B05 85%);
+  box-shadow: var(--shadow), inset 0 0 90px rgba(0, 0, 0, .65);
+}
+
+.bk-dust {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 40;
+}
+
+/* 3D 世界（木桌 + 书本同处一个三维空间，镜头转动时桌面与书一起透视变化！）
+   书本双页摊开尺寸：880 × 580（单页 440 × 580，真实竖长书本比例 ≈ 3:4）
+   合书时书在右半区（中心偏右 220px），所以 translateX(-220px) 让合书居于屏幕正中央 */
+.bk-world {
+  position: relative; width: 880px; height: 580px;
+  transform-style: preserve-3d;
+  /* 阶段 1 初始状态：完全正对书本下端底部切口（rotateX 90deg，视线与桌面平行，不露压扁变形的封面文字） */
+  transform: translateY(24px) translateZ(180px) rotateX(90deg) translateX(-220px);
+  transition: transform 1.5s cubic-bezier(.25, .1, .25, 1);
+}
+.bk-world.no-anim,
+.bk-sheet.no-anim { transition: none !important; }
+
+/* 阶段 2：摇臂镜头升起转为正上方俯视（书本依然合上居于正中） */
+.bk-world.is-top {
+  transform: translateY(0px) translateZ(-20px) rotateX(0deg) translateX(-220px);
+}
+
+/* 阶段 3：掀开封面，同时书本整体右移回中，双页居中摊开进入翻书视角 */
+.bk-world.is-open {
+  transform: translateY(0px) translateZ(15px) rotateX(0deg) translateX(0px);
+}
+
+/* 3D 复古木质书桌平面（Z = 0） */
+.bk-table {
+  position: absolute; width: 2600px; height: 2000px;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%) translateZ(0px);
+  background:
+    radial-gradient(ellipse at 52% 52%, rgba(255, 200, 115, .28), transparent 46%),
+    radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(12, 6, 2, .78) 82%),
+    repeating-linear-gradient(90deg,
+      #4E3019 0px, #452914 22px, #55351D 44px, #3E2411 70px, #4B2E18 96px);
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, .75);
+  pointer-events: none;
+}
+
+/* 书本 3D 容器 */
+.bk-stage {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+/* 右侧书芯块（X: 440..880，厚 42px） */
+.bk-block-right {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 50%;
+  transform-style: preserve-3d;
+}
+
+/* 硬壳封底（略大于书页，压在桌面 Z = 1px 上并投下厚重阴影） */
+.bk-board {
+  position: absolute; top: -8px; bottom: -8px;
+  background: linear-gradient(145deg, #4B2E19, #2B180B);
+  border: 1.5px solid rgba(220, 175, 110, .25);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, .72);
+}
+.bk-board-right {
+  left: 0; right: -10px;
+  border-radius: 0 14px 14px 0;
+  transform: translateZ(1px);
+}
+.bk-board-left {
+  left: -10px; width: calc(50% + 10px);
+  border-radius: 14px 0 0 14px;
+  transform: translateZ(1px);
+  opacity: 0; transition: opacity .35s ease .25s;
+}
+.bk-world.is-open .bk-board-left { opacity: 1; }
+
+/* 书本下端立体书页切口（高 48px，上下包着深棕硬壳书皮边，中间是厚实泛黄纸页横纹） */
+.bk-edge-bottom {
+  position: absolute; left: 0; right: -8px; bottom: -6px; height: 48px;
+  transform-origin: bottom center;
+  transform: translateZ(0px) rotateX(-90deg);
+  background:
+    /* 上下两层深棕硬壳封皮边缘（各 5px） */
+    linear-gradient(180deg, #4A2D18 0 5px, transparent 5px calc(100% - 5px), #382010 calc(100% - 5px) 100%),
+    /* 左侧书脊圆角衔接暗影与右侧书口微暗 */
+    linear-gradient(90deg, #2B170A 0 14px, rgba(90, 52, 20, .32) 14px 32px, transparent 32px 90%, rgba(70, 40, 15, .38) 100%),
+    /* 一层层真实泛黄书页横纹 */
+    repeating-linear-gradient(180deg, #DFC492 0px, #DFC492 2px, #B6955E 2px, #B6955E 3.5px, #EAD3A7 3.5px, #EAD3A7 5px);
+  border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .65), inset 0 5px 8px rgba(0, 0, 0, .28), inset 0 -5px 8px rgba(0, 0, 0, .32);
+}
+
+/* 右侧书口立体切口（宽 42px，朝向 +X） */
+.bk-edge-right {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 42px;
+  transform-origin: right center;
+  transform: translateZ(1px) rotateY(90deg);
+  background:
+    repeating-linear-gradient(90deg, #DFC492 0px, #DFC492 2px, #B6955E 2px, #B6955E 3.5px);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, .35);
+}
+
+/* 左侧硬壳书脊立面（宽 43px，朝向 -X，合书时封住左侧） */
+.bk-spine-wall {
+  position: absolute; top: -8px; bottom: -8px; left: 0; width: 43px;
+  transform-origin: left center;
+  transform: translateZ(1px) rotateY(-90deg);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 76px, rgba(235, 201, 132, .45) 76px 80px, rgba(0, 0, 0, .45) 80px 84px),
+    linear-gradient(90deg, #2B170A, #5A381F 50%, #341D0E);
+  border-radius: 4px;
+}
+
+/* 固定底页 */
+.bk-base-page {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  overflow: hidden;
+}
+.bk-base-right { left: 0; width: 100%; transform: translateZ(38px); border-radius: 0 8px 8px 0; }
+.bk-base-left  { left: 0; transform: translateZ(4px); border-radius: 8px 0 0 8px; }
+
+/* 可翻转纸张与硬壳封面（靠真实 --z 高度叠放，1.25s 真实 3D 翻页） */
+.bk-sheet {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z, 40px)) rotateY(0deg);
+  transition: transform 1.25s cubic-bezier(.36, .05, .2, 1);
+}
+.bk-sheet.is-flipped {
+  transform: translateZ(var(--z, 6px)) rotateY(-180deg);
+}
+
+.bk-face {
+  position: absolute; inset: 0;
+  background: var(--c-surface);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.bk-front {
+  border-radius: 0 8px 8px 0;
+  box-shadow: inset 22px 0 34px rgba(0, 0, 0, .14), -1px 0 4px rgba(0, 0, 0, .12);
+}
+.bk-back {
+  transform: rotateY(180deg);
+  border-radius: 8px 0 0 8px;
+  box-shadow: inset -22px 0 34px rgba(0, 0, 0, .14), 1px 0 4px rgba(0, 0, 0, .12);
+}
+
+/* 硬壳精装封面外观（略大一圈包住书芯，带皮革做旧质感与烫金框） */
+.bk-cover-sheet {
+  top: -6px; bottom: -6px; width: calc(50% + 8px); right: -8px;
+}
+.bk-cover-sheet .bk-back {
+  /* 背面（第 1 页）回到标准书芯尺寸 */
+  top: 6px; bottom: 6px; left: 8px; right: 0;
+}
+.bk-cover-front {
+  border-radius: 3px 14px 14px 3px;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 214, 150, .14), transparent 55%),
+    linear-gradient(90deg, #2A1609 0px, #58371E 18px, #4A2D18 26px, #633E22 60%, #3A2110 100%);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, .55),
+    inset 0 0 0 2px rgba(235, 201, 132, .22);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 36px 40px 44px;
+}
+.bk-cover-frame {
+  width: 100%; height: 100%;
+  border: 2.5px solid rgba(235, 201, 132, .58); border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  padding: 28px; text-align: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M8 22V8h14M38 8h14v14M8 38v14h14M52 38v14H38' stroke='%23EBC984' stroke-opacity='.55' stroke-width='2' fill='none'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.bk-cover-tag {
+  font-size: 19px; letter-spacing: .25em; color: #EBC984;
+  padding: 5px 18px; border: 1.5px solid rgba(235, 201, 132, .5); border-radius: 999px;
+}
+.bk-cover-title { font-size: 42px; font-weight: 800; color: #FDF2D6; letter-spacing: .08em; line-height: 1.35; text-shadow: 0 2px 8px rgba(0, 0, 0, .5); }
+.bk-cover-ornament {
+  width: 110px; height: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #EBC984, transparent);
+}
+
+/* 中缝书脊凹槽阴影（展开后浮在中缝上方） */
+.bk-spine {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 48px;
+  transform: translateX(-50%) translateZ(44px); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(35, 18, 5, .26) 50%, transparent);
+  opacity: 0; transition: opacity .5s ease .4s;
+}
+.bk-world.is-open .bk-spine { opacity: 1; }
+
+/* 复古昏黄做旧纸张质感 */
+.cw-book.is-vintage .bk-base-page,
+.cw-book.is-vintage .bk-face:not(.bk-cover-front) {
+  background: #EED9AE;
+}
+.cw-book.is-vintage .bk-page {
+  background:
+    radial-gradient(circle at 25% 22%, rgba(255, 244, 210, .6), transparent 62%),
+    linear-gradient(180deg, #F2E0B9, #DEC089);
+  box-shadow: inset 0 0 52px rgba(115, 68, 24, .32);
+  color: #3A2716;
+}
+.cw-book.is-vintage .bk-page h3 { color: #683518; border-bottom-color: rgba(104, 53, 24, .24); }
+.cw-book.is-vintage .bk-page strong { color: #8C2F16; }
+.cw-book.is-vintage .bk-page .small,
+.cw-book.is-vintage .bk-pnum { color: #75583D; }
+
+/* 修长书页内部排版（440 × 580） */
+.bk-page {
+  position: relative; width: 100%; height: 100%;
+  padding: 40px 38px 52px;
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  background: linear-gradient(180deg, var(--c-surface), color-mix(in srgb, var(--c-bg) 45%, var(--c-surface)));
+}
+.bk-page h3 { font-size: 34px; color: var(--c-primary-deep); border-bottom: 2.5px solid var(--c-primary-soft); padding-bottom: 10px; }
+.bk-page p, .bk-page li { font-size: 26px; line-height: 1.6; }
+.bk-page .small { font-size: 22px; line-height: 1.5; }
+.bk-page img { max-height: 240px; width: auto; max-width: 100%; object-fit: contain; border-radius: var(--radius-sm); align-self: center; }
+.bk-page.is-blank { align-items: center; }
+.bk-end { color: var(--c-text-soft); font-size: 24px; letter-spacing: .15em; }
+
+.bk-pnum {
+  position: absolute; bottom: 18px; font-size: 20px; font-weight: 700; color: var(--c-text-soft);
+}
+.bk-base-left .bk-pnum, .bk-back .bk-pnum { left: 28px; }
+.bk-base-right .bk-pnum, .bk-front .bk-pnum { right: 28px; }
+
+/* 底部控制栏 */
+.bk-foot { flex: none; display: flex; align-items: center; gap: 28px; }
+.bk-info { font-size: var(--fs-small); font-weight: 700; color: var(--c-text-soft); min-width: 240px; text-align: center; }
+.bk-foot .cw-btn:disabled { opacity: .35; cursor: default; transform: none; filter: none; }

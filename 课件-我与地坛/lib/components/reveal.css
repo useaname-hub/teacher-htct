@@ -1,0 +1,22 @@
+/* 组件：reveal 逐块揭示 */
+.cw-reveal {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); background: var(--c-surface);
+}
+.cw-reveal > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rv-cover { position: absolute; inset: 0; display: grid; gap: 2px; padding: 0; perspective: 1200px; }
+.rv-tile {
+  border: none; cursor: pointer; border-radius: 4px;
+  font: inherit; font-size: 56px; font-weight: 800; color: rgba(255, 255, 255, .92);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), transparent 55%),
+    var(--c-primary);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .12);
+  transition: transform .5s cubic-bezier(.5, -.3, .5, 1.3), opacity .45s ease;
+  transition-delay: 0s;
+}
+.rv-tile:nth-child(3n+2) { background-color: var(--c-primary-deep); }
+.rv-tile:nth-child(5n+3) { background-color: color-mix(in srgb, var(--c-primary) 70%, var(--c-accent)); }
+.rv-tile:hover { filter: brightness(1.1); }
+.rv-tile.is-open { transform: rotateY(90deg) scale(.6); opacity: 0; pointer-events: none; }
+.cw-reveal .rv-all { position: absolute; right: 24px; bottom: 24px; z-index: 3; }

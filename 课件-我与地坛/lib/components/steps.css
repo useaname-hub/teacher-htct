@@ -1,0 +1,34 @@
+/* 组件：steps 步骤动画 / 时间轴 */
+.cw-steps { position: relative; display: flex; flex-direction: column; gap: 40px; height: 720px; }
+.st-nav {
+  position: relative; flex: none; display: grid; grid-template-columns: repeat(var(--n), 1fr);
+  align-items: start;
+}
+.st-track {
+  position: absolute; top: 34px; height: 8px; border-radius: 4px; background: var(--c-line);
+  left: calc(50% / var(--n)); right: calc(50% / var(--n));
+}
+.st-track > i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--c-primary); transition: width .5s ease; }
+.st-btn {
+  position: relative; z-index: 1; border: none; background: none; cursor: pointer; font: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--c-text-soft);
+}
+.st-btn i {
+  font-style: normal; width: 76px; height: 76px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; background: var(--c-surface); color: var(--c-text-soft);
+  box-shadow: inset 0 0 0 5px var(--c-line); transition: all .3s ease;
+}
+.st-btn span { font-size: var(--fs-small); font-weight: 700; }
+.st-btn.is-done i { background: var(--c-primary-soft); color: var(--c-primary-deep); box-shadow: inset 0 0 0 5px var(--c-primary); }
+.st-btn.is-current i { background: var(--c-primary); color: #fff; box-shadow: 0 0 0 8px var(--c-primary-soft); transform: scale(1.1); }
+.st-btn.is-current span { color: var(--c-primary-deep); }
+
+.st-view { position: relative; flex: 1; min-height: 0; }
+.cw-steps .step {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  opacity: 0; visibility: hidden; transform: translateX(calc(var(--dir, 1) * 60px));
+  transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
+}
+.cw-steps .step.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .45s ease, visibility 0s; }
+.cw-steps .st-play { position: absolute; right: 0; bottom: 0; z-index: 2; }

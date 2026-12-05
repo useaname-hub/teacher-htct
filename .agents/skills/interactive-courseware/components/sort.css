@@ -1,0 +1,36 @@
+/* 组件：sort 排序题 */
+.cw-sort { display: flex; flex-direction: column; gap: 28px; }
+.sr-head { display: flex; align-items: center; justify-content: space-between; }
+.sr-tip { font-size: var(--fs-small); font-weight: 700; color: var(--c-primary-deep); background: var(--c-primary-soft); padding: 8px 24px; border-radius: 999px; }
+.sr-actions { display: flex; gap: 16px; }
+
+.sr-list { display: flex; flex-direction: column; gap: 18px; }
+.sr-item {
+  display: flex; align-items: center; gap: 24px;
+  min-height: 92px; padding: 16px 32px; border-radius: var(--radius-sm);
+  background: var(--c-surface); box-shadow: var(--shadow), inset 0 0 0 3px transparent;
+  cursor: pointer; user-select: none; font-size: var(--fs-body); font-weight: 600;
+  transition: transform .15s, box-shadow .2s, background .2s;
+}
+.sr-item:hover { transform: translateY(-2px); box-shadow: var(--shadow), inset 0 0 0 3px var(--c-primary); }
+.sr-item.is-picked { box-shadow: var(--shadow), inset 0 0 0 4px var(--c-accent); background: var(--c-accent-soft); }
+.sr-item.is-dragging { opacity: .45; }
+.sr-item.is-right { box-shadow: var(--shadow), inset 0 0 0 4px var(--c-correct); background: color-mix(in srgb, var(--c-correct) 14%, var(--c-surface)); }
+.sr-item.is-wrong { box-shadow: var(--shadow), inset 0 0 0 4px var(--c-wrong); background: color-mix(in srgb, var(--c-wrong) 12%, var(--c-surface)); }
+
+.sr-no {
+  flex: none; width: 54px; height: 54px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--c-primary-soft); color: var(--c-primary-deep); font-size: 26px; font-weight: 800;
+}
+.sr-txt { flex: 1; }
+.sr-mark { flex: none; font-size: 38px; font-weight: 800; }
+.sr-item.is-right .sr-mark::after { content: "✓"; color: var(--c-correct); }
+.sr-item.is-wrong .sr-mark::after { content: "✗"; color: var(--c-wrong); }
+
+.sr-explain {
+  padding: 20px 28px; border-radius: var(--radius-sm);
+  background: var(--c-accent-soft); font-size: var(--fs-small); font-weight: 700;
+  animation: cw-pop .35s ease;
+}
+.sr-explain::before { content: "口诀/解析　"; opacity: .7; }

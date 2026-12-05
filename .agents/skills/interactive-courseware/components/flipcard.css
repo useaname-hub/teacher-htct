@@ -1,0 +1,34 @@
+/* 组件：flipcard 翻转对比卡 */
+.cw-flipcards {
+  display: grid; grid-template-columns: repeat(var(--fc-cols, 3), 1fr); gap: 36px;
+  height: 620px; align-items: stretch;
+}
+.fc-card {
+  perspective: 1400px; cursor: pointer; user-select: none; min-height: 260px;
+}
+.fc-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .65s cubic-bezier(.35, .1, .2, 1);
+}
+.fc-card:hover .fc-inner { transform: translateY(-4px); }
+.fc-card.is-flipped .fc-inner { transform: rotateY(180deg); }
+
+.fc-front, .fc-back {
+  position: absolute; inset: 0; padding: 40px; border-radius: var(--radius);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 18px; box-shadow: var(--shadow);
+}
+.fc-front {
+  background: var(--c-surface); border: 3px solid var(--c-line);
+}
+.fc-front::after {
+  content: "点击翻转 ↻"; position: absolute; right: 24px; bottom: 18px;
+  font-size: 20px; font-weight: 700; color: var(--c-text-soft); opacity: .7;
+}
+.fc-back {
+  transform: rotateY(180deg);
+  background: var(--c-primary-soft); border: 3px solid var(--c-primary);
+}
+.fc-back h3 { color: var(--c-primary-deep); }

@@ -1,0 +1,43 @@
+/* 组件：slider-sim 参数滑块模拟 */
+.cw-slider-sim {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; height: 640px; align-items: stretch;
+}
+.ss-stage {
+  background: var(--c-surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+}
+.ss-meter {
+  width: 100%; height: 44px; border-radius: 999px; background: var(--c-bg);
+  overflow: hidden; border: 3px solid var(--c-line);
+}
+.ss-meter > i {
+  display: block; height: 100%; width: calc(var(--p, .5) * 100%);
+  background: linear-gradient(90deg, var(--c-primary), var(--c-accent));
+  transition: width .08s linear;
+}
+.ss-readout { font-size: var(--fs-h3); font-weight: 700; }
+.ss-readout b { color: var(--c-primary-deep); font-size: 52px; margin: 0 6px; }
+
+.ss-ctrl {
+  background: var(--c-surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 44px; display: flex; flex-direction: column; justify-content: center; gap: 24px;
+}
+.ss-head { display: flex; align-items: baseline; justify-content: space-between; }
+.ss-lbl { font-size: var(--fs-h3); font-weight: 700; }
+.ss-val { font-size: 52px; font-weight: 800; color: var(--c-primary); font-variant-numeric: tabular-nums; }
+
+.ss-range {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 18px;
+  border-radius: 999px; background: var(--c-primary-soft); outline: none; cursor: pointer;
+}
+.ss-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 48px; height: 48px;
+  border-radius: 50%; background: var(--c-primary); border: 5px solid #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: grab;
+}
+.ss-ticks { display: flex; justify-content: space-between; font-size: var(--fs-small); color: var(--c-text-soft); }
+.ss-state {
+  margin-top: 12px; padding: 24px 28px; border-radius: var(--radius-sm);
+  background: var(--c-primary-soft); color: var(--c-primary-deep);
+  font-size: var(--fs-body); font-weight: 700; line-height: 1.5;
+}

@@ -1,0 +1,88 @@
+/* =========================================================
+   主题：清新自然（nature）
+   气质：柔和、有生命感 · 适用：生物（默认）、地理
+   微调方式：只修改 :root 中的变量
+   ========================================================= */
+:root {
+  /* 配色 */
+  --c-bg: #F6F4EC;            /* 宣纸米白 */
+  --c-surface: #FFFFFF;       /* 卡片 */
+  --c-primary: #2E5A44;       /* 古园松柏绿 */
+  --c-primary-deep: #1E3F2F;  /* 深松绿 */
+  --c-primary-soft: #E1EAE3;  /* 浅松绿 */
+  --c-accent: #B85A3A;        /* 淡朱红（高亮点缀） */
+  --c-accent-soft: #F5E1D8;
+  --c-text: #23322A;
+  --c-text-soft: #637267;
+  --c-line: #D6DFD0;
+  --c-correct: #3C9D5D;
+  --c-wrong: #D2544B;
+  --c-letterbox: #1C2820;     /* 屏幕两侧留边 */
+
+  /* 形状 */
+  --radius: 28px;
+  --radius-sm: 14px;
+  --shadow: 0 14px 40px rgba(42, 82, 54, .12), 0 2px 6px rgba(42, 82, 54, .06);
+
+  /* 字体与字号（1920×1080 基准） */
+  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --fs-h1: 100px;
+  --fs-h2: 60px;
+  --fs-h3: 42px;
+  --fs-body: 34px;
+  --fs-small: 26px;
+
+  --pad-x: 140px;
+  --pad-y: 96px;
+}
+
+/* ---------- 背景装饰：柔和的有机色块 ---------- */
+.deck {
+  background:
+    radial-gradient(900px 700px at 105% -10%, rgba(63, 143, 91, .13), transparent 60%),
+    radial-gradient(700px 600px at -8% 112%, rgba(232, 162, 58, .12), transparent 60%),
+    var(--c-bg);
+}
+
+/* ---------- 页面标题：左侧叶形色条 ---------- */
+.slide-title {
+  display: flex; align-items: center; gap: 28px;
+}
+.slide-title::before {
+  content: ""; flex: none; width: 22px; height: 60px;
+  border-radius: 22px 4px 22px 4px;
+  background: linear-gradient(160deg, #6DBB7F, var(--c-primary));
+}
+
+/* ---------- 封面 ---------- */
+.layout-cover::after {
+  /* 右侧大叶片装饰 */
+  content: ""; position: absolute; right: -60px; top: 50%; width: 760px; height: 760px;
+  transform: translateY(-50%) rotate(-18deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2387C995'/%3E%3Cstop offset='1' stop-color='%233F8F5B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M100 8C150 40 178 92 160 140C146 176 118 192 100 192C82 192 54 176 40 140C22 92 50 40 100 8Z' fill='url(%23g)'/%3E%3Cpath d='M100 30V185M100 70L70 50M100 70L130 50M100 105L62 82M100 105L138 82M100 140L70 120M100 140L130 120' stroke='%23F6F4EC' stroke-opacity='.55' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .9; pointer-events: none;
+}
+.layout-cover > * { position: relative; z-index: 1; max-width: 1080px; }
+.layout-cover .tag { margin-bottom: 36px; align-self: flex-start; }
+.layout-cover h1 { color: var(--c-text); }
+.layout-cover h1 .em { color: var(--c-primary); }
+
+/* ---------- 章节过渡 ---------- */
+.layout-section { background: linear-gradient(120deg, var(--c-primary-soft), transparent 70%); }
+
+/* ---------- 大问题 ---------- */
+.layout-question .q-text {
+  position: relative; padding: 0 60px;
+}
+.layout-question .q-text::before, .layout-question .q-text::after {
+  position: absolute; font-size: 200px; line-height: 1; color: var(--c-primary); opacity: .18; font-family: Georgia, serif;
+}
+.layout-question .q-text::before { content: "“"; left: -40px; top: -60px; }
+.layout-question .q-text::after  { content: "”"; right: -40px; bottom: -150px; }
+
+/* ---------- 卡片编号圆点 ---------- */
+.card .no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; border-radius: 50%; margin-bottom: 20px;
+  background: var(--c-primary); color: #fff; font-size: 32px; font-weight: 800;
+}

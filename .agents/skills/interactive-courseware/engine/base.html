@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<!-- 引擎结构样式 → 主题样式 → 组件公共样式 → 具体组件样式（顺序不能变） -->
+<link rel="stylesheet" href="lib/engine.css">
+<link rel="stylesheet" href="lib/theme.css">
+<link rel="stylesheet" href="lib/components/common.css">
+<!-- 按需引入组件样式，如：<link rel="stylesheet" href="lib/components/quiz.css"> -->
+</head>
+<body>
+<div class="deck">
+
+  <!-- ============================================================
+       以下为示例页面，开发时按 4-分镜.md 逐页替换。
+       每页格式：<section class="slide 版式类" data-title="目录中显示的标题">
+       可用版式：layout-cover / layout-section / layout-question / 默认（标题 + 内容）
+       ============================================================ -->
+
+  <!-- 第 1 页：封面 -->
+  <section class="slide layout-cover" data-title="封面">
+    <span class="tag">七年级 · 生物学</span>
+    <h1>{{TITLE}}</h1>
+    <p class="subtitle">副标题：一句话点明本课主题</p>
+    <p class="meta">授课教师 · 学校</p>
+  </section>
+
+  <!-- 第 2 页：核心问题（钩子） -->
+  <section class="slide layout-question" data-title="核心问题">
+    <p class="q-label">核心问题</p>
+    <p class="q-text">这里放一个能勾起好奇心的<span class="mark">问题</span>？</p>
+  </section>
+
+  <!-- 第 3 页：学习目标（逐步显现） -->
+  <section class="slide" data-title="学习目标">
+    <h2 class="slide-title">学习目标</h2>
+    <div class="slide-body">
+      <div class="cols-3">
+        <div class="card fragment"><span class="no">1</span><h3>认识</h3><p>目标一的简短描述</p></div>
+        <div class="card fragment"><span class="no">2</span><h3>理解</h3><p>目标二的简短描述</p></div>
+        <div class="card fragment"><span class="no">3</span><h3>应用</h3><p>目标三的简短描述</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 4 页：章节过渡 -->
+  <section class="slide layout-section" data-title="一、章节名">
+    <div class="section-no">01</div>
+    <h2>章节名称</h2>
+  </section>
+
+  <!-- 第 5 页：图文左右排版 -->
+  <section class="slide" data-title="图文页">
+    <h2 class="slide-title">图文页标题</h2>
+    <div class="slide-body">
+      <div class="cols-46">
+        <div>
+          <p class="fragment">要点一：<strong>关键词</strong>加粗强调</p>
+          <p class="fragment" style="margin-top:28px">要点二：用<span class="mark">荧光标记</span>突出重点</p>
+          <p class="fragment small" style="margin-top:28px">补充说明用小字</p>
+        </div>
+        <div>
+          <div class="placeholder" style="height:560px">图片占位<br>assets/xxx.png</div>
+          <p class="caption">图注</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 6 页：总结 -->
+  <section class="slide" data-title="课堂小结">
+    <h2 class="slide-title">课堂小结</h2>
+    <div class="slide-body">
+      <div class="callout fragment">回扣核心问题：用一句话给出答案</div>
+    </div>
+  </section>
+
+</div>
+
+<script src="lib/engine.js"></script>
+<script src="lib/components/common.js"></script>
+<!-- 按需引入组件脚本，如：<script src="lib/components/quiz.js"></script> -->
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* =========================================================
+   主题：简约学术（academic）
+   气质：克制、理性、专业 · 适用：高中各科、理科、文史专题
+   微调方式：只修改 :root 中的变量
+   ========================================================= */
+:root {
+  --c-bg: #F4F6FA;
+  --c-surface: #FFFFFF;
+  --c-primary: #2B4C7E;       /* 学术深蓝 */
+  --c-primary-deep: #1A3256;
+  --c-primary-soft: #E5ECF6;
+  --c-accent: #C97A2B;        /* 暖铜点缀 */
+  --c-accent-soft: #F9EAD6;
+  --c-text: #1B2432;
+  --c-text-soft: #5D6B7E;
+  --c-line: #D4DCE8;
+  --c-correct: #2C8A5B;
+  --c-wrong: #C94A4A;
+  --c-letterbox: #111824;
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --shadow: 0 10px 30px rgba(27, 36, 50, .09), 0 2px 6px rgba(27, 36, 50, .04);
+
+  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --fs-h1: 94px;
+  --fs-h2: 58px;
+  --fs-h3: 40px;
+  --fs-body: 33px;
+  --fs-small: 25px;
+
+  --pad-x: 140px;
+  --pad-y: 96px;
+}
+
+/* 极简网格背景 */
+.deck {
+  background-color: var(--c-bg);
+  background-image:
+    linear-gradient(rgba(43, 76, 126, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 76, 126, .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* 页面标题：利落竖线 */
+.slide-title { display: flex; align-items: center; gap: 24px; }
+.slide-title::before {
+  content: ""; flex: none; width: 10px; height: 54px; border-radius: 4px;
+  background: var(--c-primary);
+}
+
+/* 封面：右侧几何斜切色块 */
+.layout-cover::after {
+  content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 34%;
+  background: linear-gradient(155deg, var(--c-primary), var(--c-primary-deep));
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.layout-cover > * { position: relative; z-index: 1; max-width: 1080px; }
+.layout-cover .tag { margin-bottom: 36px; align-self: flex-start; }
+
+/* 章节过渡 */
+.layout-section { background: linear-gradient(115deg, var(--c-primary-soft) 0%, transparent 65%); }
+
+/* 卡片编号 */
+.card .no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 60px; height: 60px; border-radius: 12px; margin-bottom: 20px;
+  background: var(--c-primary); color: #fff; font-size: 30px; font-weight: 800;
+}
